@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Online Exam</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(#fbe9e7, #f8bbd0);
+      margin: 0;
+      padding: 0;
+    }
+
+    .header {
+      padding: 15px;
+      background-color: #f8bbd0;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .exam-container {
+      display: flex;
+      justify-content: space-between;
+      padding: 20px;
+    }
+
+    .left-panel {
+      background: #fff;
+      padding: 20px;
+      width: 70%;
+      border-radius: 10px;
+    }
+
+    .right-panel {
+      background: #fff;
+      padding: 10px;
+      width: 25%;
+      border-radius: 10px;
+      height: 500px;
+      overflow-y: auto;
+	  display: flex;
+      flex-wrap: wrap;
+	  gap:5px;
+      margin-top: 20px;
+      max-width: 300px;
+    }
+
+    .question {
+      margin-bottom: 20px;
+    }
+
+    .question h3 {
+      margin-bottom: 10px;
+    }
+
+    .options label {
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    .buttons button {
+      padding: 10px 20px;
+      font-size: 14px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .prev-btn {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    .next-btn {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    .submit-btn {
+      background-color: red;
+      color: white;
+    }
+
+    .question-boxes {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+	   width: 40px;
+      height: 40px;
+      background-color: #ddd;
+      border: 1px solid #aaa;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .question-boxes div {
+      background-color: green;
+      color: white;
+      padding: 8px;
+      text-align: center;
+      border-radius: 5px;
+    }
+
+    .timer {
+      float: right;
+      font-size: 16px;
+    }
+	.question-boxes.attempted {
+  background-color: #2196F3; /* Blue */
+  color: white;
+}
+
+.question-boxes.skipped {
+  background-color: orange; /* Orange */
+  color: white;
+}
+
+.question-boxes {
+  background-color: #ddd;
+  color: black;
+}
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    Online Examination System
+    <span class="timer" id="timer">90:00</span>
+  </div>
+
+  <div class="exam-container">
+    <div class="left-panel">
+      <div class="question">
+        <h3>Question - 1</h3>
+        <p>What does HTML stand for?</p>
+        <div class="options">
+          <label><input type="radio" name="q1">  Hyper Text Markup Language</label>
+          <label><input type="radio" name="q1">Home Tool Markup Language</label>
+          <label><input type="radio" name="q1">  Hyperlinks and Text Markup</label>
+          <label><input type="radio" name="q1">None of these</label>
+        </div>
+      </div>
+	  
+	  <div class="question">
+        <h3>Question - 2</h3>
+        <p>What does CSS stand for?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2"> Computer Style Sheets</label>
+          <label><input type="radio" name="q2">Creative Style Sheets</label>
+          <label><input type="radio" name="q2"> Cascading Style Sheets </label>
+          <label><input type="radio" name="q3">Colorful Style Sheets</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 3</h3>
+        <p>Which tag is used to create a hyperlink in HTML?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">link</label>
+          <label><input type="radio" name="q2">a</label>
+          <label><input type="radio" name="q2">href</label>
+          <label><input type="radio" name="q3">hyper</label>
+        </div>
+      </div>
+	  	  <div class="question">
+        <h3>Question - 4</h3>
+        <p>Which HTML tag is used to insert an image?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">image</label>
+          <label><input type="radio" name="q2">img</label>
+          <label><input type="radio" name="q2">src</label>
+          <label><input type="radio" name="q3">pic</label>
+        </div>
+      </div>
+	  	  <div class="question">
+        <h3>Question - 5</h3>
+        <p>Which attribute is used to provide an alternate text for an image?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">title</label>
+          <label><input type="radio" name="q2">src</label>
+          <label><input type="radio" name="q2">alt</label>
+          <label><input type="radio" name="q3"> text</label>
+        </div>
+      </div>
+	  	  <div class="question">
+        <h3>Question - 6</h3>
+        <p>What is the correct HTML element for inserting a line break?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">break</label>
+          <label><input type="radio" name="q2">br</label>
+          <label><input type="radio" name="q2">lb</label>
+          <label><input type="radio" name="q3">b</label>
+        </div>
+      </div>
+	  	 
+	  	  <div class="question">
+        <h3>Question - 7</h3>
+        <p>HTML files are saved with which extension?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">.htm or .html</label>
+          <label><input type="radio" name="q2">.doc</label>
+          <label><input type="radio" name="q2">.txt</label>
+          <label><input type="radio" name="q3">.css</label>
+        </div>
+      </div>
+	  	  <div class="question">
+        <h3>Question - 8</h3>
+        <p>Which tag is used to define a table row?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">tr</label>
+          <label><input type="radio" name="q2">td</label>
+          <label><input type="radio" name="q2">th</label>
+          <label><input type="radio" name="q3">table</label>
+        </div>
+      </div>
+	  	 
+		  <div class="question">
+        <h3>Question - 9</h3>
+        <p>Which tag is used to define a heading in HTML?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">head</label>
+          <label><input type="radio" name="q2">h1 to h6</label>
+          <label><input type="radio" name="q2">heading</label>
+          <label><input type="radio" name="q3">header</label>
+        </div>
+      </div>
+	  	 
+		  <div class="question">
+        <h3>Question - 10</h3>
+        <p>How many types of heading tags are in HTML?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">3</label>
+          <label><input type="radio" name="q2">6</label>
+          <label><input type="radio" name="q2">5</label>
+          <label><input type="radio" name="q3">4</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question -11</h3>
+        <p>Which tag is used to create an unordered list?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">ul</label>
+          <label><input type="radio" name="q2">ol</label>
+          <label><input type="radio" name="q2">li</label>
+          <label><input type="radio" name="q3">list</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 12</h3>
+        <p>Who is the President of India (as of 2024)?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2"> Ram Nath Kovind</label>
+          <label><input type="radio" name="q2"> Droupadi Murmu</label>
+          <label><input type="radio" name="q2"> Pranab Mukherjee</label>
+          <label><input type="radio" name="q3">Narendra Modi</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 13</h3>
+        <p>Which city is known as the Pink City?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2"> Jaipur</label>
+          <label><input type="radio" name="q2">Jodhpur</label>
+          <label><input type="radio" name="q2">Delhi</label>
+          <label><input type="radio" name="q3">Agra</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 14</h3>
+        <p>When is Republic Day celebrated in India?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2"> 15 August</label>
+          <label><input type="radio" name="q2"> 26 January</label>
+          <label><input type="radio" name="q2"> 2 October</label>
+          <label><input type="radio" name="q3"> 14 November</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 15</h3>
+        <p>What is the currency of Japan?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">Won</label>
+          <label><input type="radio" name="q2"> Yuan</label>
+          <label><input type="radio" name="q2">Yen</label>
+          <label><input type="radio" name="q3"> Ringgit</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 16</h3>
+        <p>Which Indian state is known as the ‘Spice Garden’?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">Kerala</label>
+          <label><input type="radio" name="q2"> Gujarat</label>
+          <label><input type="radio" name="q2"> Assam</label>
+          <label><input type="radio" name="q3"> Sikkim</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 17</h3>
+        <p>Who is called the Iron Man of India?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">Nehru</label>
+          <label><input type="radio" name="q2"> Rajendra Prasad</label>
+          <label><input type="radio" name="q2">Subhash Chandra Bose</label>
+          <label><input type="radio" name="q3">Sardar Vallabhbhai Patel</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 18</h3>
+        <p>Which planet is closest to the Sun?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2"> Venus</label>
+          <label><input type="radio" name="q2">Mercury</label>
+          <label><input type="radio" name="q2">Mars</label>
+          <label><input type="radio" name="q3">Earth</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 19</h3>
+        <p>Which is the longest river in India?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">Yamuna</label>
+          <label><input type="radio" name="q2">Ganga</label>
+          <label><input type="radio" name="q2">Brahmaputra</label>
+          <label><input type="radio" name="q3"> Godavari</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 20</h3>
+        <p>When was the Indian Constitution adopted?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">15 August 1947</label>
+          <label><input type="radio" name="q2">26 January 1950</label>
+          <label><input type="radio" name="q2">2 October 1949</label>
+          <label><input type="radio" name="q3"> 26 November 1949</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 21</h3>
+        <p>Which country is hosting the 2024 Olympics?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2"> China</label>
+          <label><input type="radio" name="q2"> France</label>
+          <label><input type="radio" name="q2">Japan</label>
+          <label><input type="radio" name="q3">USA</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 22</h3>
+        <p>Which part is known as the brain of the computer?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">RAM</label>
+          <label><input type="radio" name="q2">Monitor</label>
+          <label><input type="radio" name="q2">CPU</label>
+          <label><input type="radio" name="q3">Mouse</label>
+        </div>
+      </div>
+	  
+	  <div class="question">
+        <h3>Question - 23</h3>
+        <p>Which device is used to store data permanently?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">RAM</label>
+          <label><input type="radio" name="q2"> Hard Disk</label>
+          <label><input type="radio" name="q2">Cache</label>
+          <label><input type="radio" name="q3">ROM</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 24</h3>
+        <p>HTML is used to design:</p>
+        <div class="options">
+		 <label><input type="radio" name="q2"> Operating System</label>
+          <label><input type="radio" name="q2">Web Pages</label>
+          <label><input type="radio" name="q2">Mobile App</label>
+          <label><input type="radio" name="q3">Games</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 25</h3>
+        <p>Shortcut for copy in Windows:</p>
+        <div class="options">
+		 <label><input type="radio" name="q2"> Ctrl + V</label>
+          <label><input type="radio" name="q2">Ctrl + C</label>
+          <label><input type="radio" name="q2">Ctrl + X</label>
+          <label><input type="radio" name="q3">Ctrl + A</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 26</h3>
+        <p>Which is an example of system software?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">MS Word</label>
+          <label><input type="radio" name="q2"> Tally</label>
+          <label><input type="radio" name="q2"> Windows</label>
+          <label><input type="radio" name="q3">Photoshop</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 27</h3>
+        <p>What is the full form of USB?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2"> Universal System Bus</label>
+          <label><input type="radio" name="q2">United System Buffer</label>
+          <label><input type="radio" name="q2"> Universal Serial Bus</label>
+          <label><input type="radio" name="q3">United Software Board</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 28</h3>
+        <p>Which one is not a search engine?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2"> Google</label>
+          <label><input type="radio" name="q2">Yahoo</label>
+          <label><input type="radio" name="q2">Bing</label>
+          <label><input type="radio" name="q3"> Windows</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 29</h3>
+        <p>What does HTTP stand for?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2"> HyperText Transfer Protocol</label>
+          <label><input type="radio" name="q2"> HyperTool Transfer Protocol</label>
+          <label><input type="radio" name="q2">HighText Tool Protocol</label>
+          <label><input type="radio" name="q3">None</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 30</h3>
+        <p>Excel is a:</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">Database Software</label>
+          <label><input type="radio" name="q2">Spreadsheet Software</label>
+          <label><input type="radio" name="q2">Graphics Software</label>
+          <label><input type="radio" name="q3">Browser</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 31</h3>
+        <p>Which programming language is used for web development?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">C</label>
+          <label><input type="radio" name="q2">Java</label>
+          <label><input type="radio" name="q2">HTML</label>
+          <label><input type="radio" name="q3">COBOL</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 32</h3>
+        <p>Water boils at:</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">90°C</label>
+          <label><input type="radio" name="q2"> 80°C</label>
+          <label><input type="radio" name="q2">100°C</label>
+          <label><input type="radio" name="q3">120°C</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 33</h3>
+        <p>Blood is pumped by which organ?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">Brain</label>
+          <label><input type="radio" name="q2"> Kidney</label>
+          <label><input type="radio" name="q2">Liver</label>
+          <label><input type="radio" name="q3">Heart</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 34</h3>
+        <p>Which vitamin is obtained from sunlight?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">Vitamin A</label>
+          <label><input type="radio" name="q2">Vitamin C</label>
+          <label><input type="radio" name="q2"> Vitamin D</label>
+          <label><input type="radio" name="q3">Vitamin B</label>
+        </div>
+      </div>
+	  	 
+		  <div class="question">
+        <h3>Question - 35</h3>
+        <p>HTML files are saved with which extension?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">.htm or .html</label>
+          <label><input type="radio" name="q2">.doc</label>
+          <label><input type="radio" name="q2">.txt</label>
+          <label><input type="radio" name="q3">.css</label>
+        </div>
+      </div>
+	  	 
+		  <div class="question">
+        <h3>Question - 36</h3>
+        <p>HTML files are saved with which extension?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">.htm or .html</label>
+          <label><input type="radio" name="q2">.doc</label>
+          <label><input type="radio" name="q2">.txt</label>
+          <label><input type="radio" name="q3">.css</label>
+        </div>
+      </div>
+	  	 
+		  <div class="question">
+        <h3>Question -37</h3>
+        <p>HTML files are saved with which extension?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">.htm or .html</label>
+          <label><input type="radio" name="q2">.doc</label>
+          <label><input type="radio" name="q2">.txt</label>
+          <label><input type="radio" name="q3">.css</label>
+        </div>
+      </div>
+	  	 
+		  <div class="question">
+        <h3>Question - 38</h3>
+        <p>HTML files are saved with which extension?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">.htm or .html</label>
+          <label><input type="radio" name="q2">.doc</label>
+          <label><input type="radio" name="q2">.txt</label>
+          <label><input type="radio" name="q3">.css</label>
+        </div>
+      </div>
+	  	 
+		  <div class="question">
+        <h3>Question - 39</h3>
+        <p>HTML files are saved with which extension?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">.htm or .html</label>
+          <label><input type="radio" name="q2">.doc</label>
+          <label><input type="radio" name="q2">.txt</label>
+          <label><input type="radio" name="q3">.css</label>
+        </div>
+      </div>
+	  	 
+		  <div class="question">
+        <h3>Question - 40</h3>
+        <p>H2O is the chemical formula of:</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">Hydrogen</label>
+          <label><input type="radio" name="q2">Oxygen</label>
+          <label><input type="radio" name="q2">Water</label>
+          <label><input type="radio" name="q3"> Salt</label>
+        </div>
+      </div>
+	   <div class="question">
+        <h3>Question - 41</h3>
+        <p>Which gas is used in the preparation of soft drinks?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2"> Oxygen</label>
+          <label><input type="radio" name="q2">Hydrogen</label>
+          <label><input type="radio" name="q2"> Carbon Dioxide</label>
+          <label><input type="radio" name="q3"> Nitrogen</label>
+        </div>
+      </div>
+	   <div class="question">
+        <h3>Question - 42</h3>
+        <p>The powerhouse of the cell is:</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">Nucleus</label>
+          <label><input type="radio" name="q2"> Mitochondria</label>
+          <label><input type="radio" name="q2">Ribosome</label>
+          <label><input type="radio" name="q3">Chloroplast</label>
+        </div>
+      </div>
+	   <div class="question">
+        <h3>Question - 43</h3>
+        <p>Sound cannot travel through:</p>
+        <div class="options">
+		 <label><input type="radio" name="q2"> Water</label>
+          <label><input type="radio" name="q2">Air</label>
+          <label><input type="radio" name="q2">Vacuum</label>
+          <label><input type="radio" name="q3">Metal</label>
+        </div>
+      </div>
+	   <div class="question">
+        <h3>Question - 44</h3>
+        <p>Which organ purifies blood in humans?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">Heart</label>
+          <label><input type="radio" name="q2">Lungs</label>
+          <label><input type="radio" name="q2">Liver</label>
+          <label><input type="radio" name="q3">Kidney</label>
+        </div>
+      </div>
+	   <div class="question">
+        <h3>Question - 45</h3>
+        <p>How many bones are in a human body?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">206</label>
+          <label><input type="radio" name="q2"> 210</label>
+          <label><input type="radio" name="q2">208</label>
+          <label><input type="radio" name="q3"> 200</label>
+        </div>
+      </div>
+	   <div class="question">
+        <h3>Question - 46</h3>
+        <p>Which part of plant conducts photosynthesis?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">Root</label>
+          <label><input type="radio" name="q2">Leaf</label>
+          <label><input type="radio" name="q2">Stem</label>
+          <label><input type="radio" name="q3">Flower</label>
+        </div>
+      </div>
+	   <div class="question">
+        <h3>Question - 47</h3>
+        <p>What is 20% of 300?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">30</label>
+          <label><input type="radio" name="q2">60</label>
+          <label><input type="radio" name="q2">50</label>
+          <label><input type="radio" name="q3">70</label>
+        </div>
+      </div>
+	   <div class="question">
+        <h3>Question - 48</h3>
+        <p>Simplify: 25 ÷ 5 × 4 = ?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">20</label>
+          <label><input type="radio" name="q2">5</label>
+          <label><input type="radio" name="q2">10</label>
+          <label><input type="radio" name="q3">15</label>
+        </div>
+      </div>
+	   <div class="question">
+        <h3>Question - 49</h3>
+        <p>Square of 12 is:</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">144</label>
+          <label><input type="radio" name="q2">121</label>
+          <label><input type="radio" name="q2">132</label>
+          <label><input type="radio" name="q3">156</label>
+        </div>
+      </div>
+	   <div class="question">
+        <h3>Question - 50</h3>
+        <p>LCM of 4 and 6 is:</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">10</label>
+          <label><input type="radio" name="q2">12</label>
+          <label><input type="radio" name="q2">8</label>
+          <label><input type="radio" name="q3">14</label>
+        </div>
+      </div>
+	   <div class="question">
+        <h3>Question - 51</h3>
+        <p>Value of π (pi) is:</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">3.14</label>
+          <label><input type="radio" name="q2">2.14</label>
+          <label><input type="radio" name="q2">1.14</label>
+          <label><input type="radio" name="q3">0.14</label>
+        </div>
+      </div>
+	   <div class="question">
+        <h3>Question - 52</h3>
+        <p>Which is a prime number?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">4</label>
+          <label><input type="radio" name="q2">9</label>
+          <label><input type="radio" name="q2">11</label>
+          <label><input type="radio" name="q3">15</label>
+        </div>
+      </div>
+	   <div class="question">
+        <h3>Question - 53</h3>
+        <p>What comes next in the series: 5, 10, 20, 40, ?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">45</label>
+          <label><input type="radio" name="q2">50</label>
+          <label><input type="radio" name="q2">60</label>
+          <label><input type="radio" name="q3">80</label>
+        </div>
+      </div>
+	   <div class="question">
+        <h3>Question - 54</h3>
+        <p>Area of square with side 5 cm:</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">10 cm²</label>
+          <label><input type="radio" name="q2">15 cm²</label>
+          <label><input type="radio" name="q2">25 cm²</label>
+          <label><input type="radio" name="q3">30 cm²</label>
+        </div>
+      </div>
+	   <div class="question">
+        <h3>Question - 55</h3>
+        <p>The smallest 3-digit number is:</p>
+        <div class="options">
+		 <label><input type="radio" name="q2"> 100</label>
+          <label><input type="radio" name="q2">101</label>
+          <label><input type="radio" name="q2">123</label>
+          <label><input type="radio" name="q3">109</label>
+        </div>
+      </div>
+	   <div class="question">
+        <h3>Question - 56</h3>
+        <p>What is the value of 3³ (3 raised to power 3)?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">6</label>
+          <label><input type="radio" name="q2">9</label>
+          <label><input type="radio" name="q2">27</label>
+          <label><input type="radio" name="q3">81</label>
+        </div>
+      </div>
+	   <div class="question">
+        <h3>Question - 57</h3>
+        <p>Opposite of North-East is:</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">South-East</label>
+          <label><input type="radio" name="q2"> South-West</label>
+          <label><input type="radio" name="q2">North-West</label>
+          <label><input type="radio" name="q3"> East</label>
+        </div>
+      </div>
+	   <div class="question">
+        <h3>Question - 58</h3>
+        <p>Which is the odd one out?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2"> Pen</label>
+          <label><input type="radio" name="q2"> Pencil</label>
+          <label><input type="radio" name="q2"> Eraser</label>
+          <label><input type="radio" name="q3">Paper</label>
+        </div>
+      </div>
+	   <div class="question">
+        <h3>Question - 59</h3>
+        <p>If CAT = 3120, then DOG = ?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2"> 4157</label>
+          <label><input type="radio" name="q2">417</label>
+          <label><input type="radio" name="q2">415</label>
+          <label><input type="radio" name="q3">516</label>
+        </div>
+      </div>
+	   <div class="question">
+        <h3>Question - 60</h3>
+        <p>Which shape has 3 sides?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">Rectangle</label>
+          <label><input type="radio" name="q2"> Triangle</label>
+          <label><input type="radio" name="q2"> Square</label>
+          <label><input type="radio" name="q3">Circle</label>
+        </div>
+      </div>
+	   <div class="question">
+        <h3>Question - 61</h3>
+        <p>Complete the series: 1, 4, 9, 16, ?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">20</label>
+          <label><input type="radio" name="q2">24</label>
+          <label><input type="radio" name="q2">25</label>
+          <label><input type="radio" name="q3">36</label>
+        </div>
+      </div>
+	   <div class="question">
+        <h3>Question - 62</h3>
+        <p>Which is heavier?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2"> 1 kg of cotton</label>
+          <label><input type="radio" name="q2">1 kg of iron</label>
+          <label><input type="radio" name="q2"> Same</label>
+          <label><input type="radio" name="q3">Cannot say</label>
+        </div>
+      </div>
+	   <div class="question">
+        <h3>Question - 63</h3>
+        <p>Find the next letter: A, C, E, G, ?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">I</label>
+          <label><input type="radio" name="q2">H</label>
+          <label><input type="radio" name="q2">K</label>
+          <label><input type="radio" name="q3">J</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 64</h3>
+        <p>How many days in a leap year?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">365</label>
+          <label><input type="radio" name="q2">366</label>
+          <label><input type="radio" name="q2">367</label>
+          <label><input type="radio" name="q3">560</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 65</h3>
+        <p>What is the capital of India?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">Mumbai</label>
+          <label><input type="radio" name="q2"> New Delhi</label>
+          <label><input type="radio" name="q2">Kolkata</label>
+          <label><input type="radio" name="q3">Chennai</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 66</h3>
+        <p>Which of the following is an input device?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2"> Monitor</label>
+          <label><input type="radio" name="q2"> Printer</label>
+          <label><input type="radio" name="q2">Keyboard</label>
+          <label><input type="radio" name="q3">Speaker</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 67</h3>
+        <p>What is the square root of 144?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">10</label>
+          <label><input type="radio" name="q2">11</label>
+          <label><input type="radio" name="q2">12</label>
+          <label><input type="radio" name="q3">14</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 68</h3>
+        <p>Which planet is known as the Red Planet?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">Venus</label>
+          <label><input type="radio" name="q2">Earth</label>
+          <label><input type="radio" name="q2"> Mars</label>
+          <label><input type="radio" name="q3">Jupiter</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 69</h3>
+        <p>In which year did India gain independence?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">1945</label>
+          <label><input type="radio" name="q2">1946</label>
+          <label><input type="radio" name="q2">1947</label>
+          <label><input type="radio" name="q3">1950</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 70</h3>
+        <p>Which of the following is not a programming language?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2"> Python</label>
+          <label><input type="radio" name="q2"> Java</label>
+          <label><input type="radio" name="q2">HTML</label>
+          <label><input type="radio" name="q3"> Microsoft</label>
+        </div>
+      </div>
+	  
+	  <div class="question">
+        <h3>Question - 71</h3>
+        <p>What does CPU stand for?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2"> Central Power Unit</label>
+          <label><input type="radio" name="q2">Central Processing Unit</label>
+          <label><input type="radio" name="q2">Computer Power Unit</label>
+          <label><input type="radio" name="q3"> Central Program Unit</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 72</h3>
+        <p>Who invented the telephone?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">Albert Einstein</label>
+          <label><input type="radio" name="q2">Alexander Graham Bell</label>
+          <label><input type="radio" name="q2"> Isaac Newton</label>
+          <label><input type="radio" name="q3">Thomas Edison</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 73</h3>
+        <p>Which is the smallest prime number?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">0</label>
+          <label><input type="radio" name="q2">1</label>
+          <label><input type="radio" name="q2">2</label>
+          <label><input type="radio" name="q3">3</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 74</h3>
+        <p>Which gas do plants use for photosynthesis?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2"> Oxygen</label>
+          <label><input type="radio" name="q2">Nitrogen</label>
+          <label><input type="radio" name="q2"> Carbon Dioxide</label>
+          <label><input type="radio" name="q3">Hydrogen</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 75</h3>
+        <p>Which key is used to refresh a web page in most browsers?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">F1</label>
+          <label><input type="radio" name="q2">F9</label>
+          <label><input type="radio" name="q2">F11</label>
+          <label><input type="radio" name="q3">F5</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 76</h3>
+        <p>Who is known as the Father of the Nation in India?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">Sardar Patel</label>
+          <label><input type="radio" name="q2">Subhash Chandra Bose</label>
+          <label><input type="radio" name="q2">Mahatma Gandhi</label>
+          <label><input type="radio" name="q3"> Jawaharlal Nehru</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 77</h3>
+        <p>What is the value of π (pi) approximately?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2"> 2.17</label>
+          <label><input type="radio" name="q2">3.14</label>
+          <label><input type="radio" name="q2"> 1.62</label>
+          <label><input type="radio" name="q3">4.20</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 78</h3>
+        <p>Which device is used to take a hard copy of a document?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2"> Scanner</label>
+          <label><input type="radio" name="q2"> CPU</label>
+          <label><input type="radio" name="q2">Printer</label>
+          <label><input type="radio" name="q3"> Monitor</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 79</h3>
+        <p>Which Indian river is known as the 'Sorrow of Bihar'?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">Ganga</label>
+          <label><input type="radio" name="q2"> Kosi</label>
+          <label><input type="radio" name="q2">Yamuna</label>
+          <label><input type="radio" name="q3">Narmada</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 80</h3>
+        <p>Which of the following is a Web Browser?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">Linux</label>
+          <label><input type="radio" name="q2">Windows</label>
+          <label><input type="radio" name="q2">Google Chrome</label>
+          <label><input type="radio" name="q3">Python</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 81</h3>
+        <p>What is 15% of 200?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">25</label>
+          <label><input type="radio" name="q2">20</label>
+          <label><input type="radio" name="q2">30</label>
+          <label><input type="radio" name="q3">40</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 82</h3>
+        <p>Which gas is essential for human respiration?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">Nitrogen</label>
+          <label><input type="radio" name="q2">Hydrogen</label>
+          <label><input type="radio" name="q2"> Carbon Dioxide</label>
+          <label><input type="radio" name="q3"> Oxygen</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 83</h3>
+        <p>Who wrote the Indian national anthem "Jana Gana Mana"?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">Bankim Chandra Chattopadhyay</label>
+          <label><input type="radio" name="q2"> Rabindranath Tagore</label>
+          <label><input type="radio" name="q2"> Mahatma Gandhi</label>
+          <label><input type="radio" name="q3"> Subhash Chandra Bose</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 84</h3>
+        <p>Which number will come next in the series: 2, 4, 8, 16, ?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">18</label>
+          <label><input type="radio" name="q2">20</label>
+          <label><input type="radio" name="q2">32</label>
+          <label><input type="radio" name="q3">24</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 85</h3>
+        <p>Who is the President of India (as of 2024)?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">Ram Nath Kovind</label>
+          <label><input type="radio" name="q2"> Droupadi Murmu</label>
+          <label><input type="radio" name="q2"> Pranab Mukherjee</label>
+          <label><input type="radio" name="q3"> Narendra Modi</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 86</h3>
+        <p>When is Republic Day celebrated in India?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">15 August</label>
+          <label><input type="radio" name="q2">26 January</label>
+          <label><input type="radio" name="q2">2 October</label>
+          <label><input type="radio" name="q3"> 14 November</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 87</h3>
+        <p>What is the currency of Japan?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2"> Won</label>
+          <label><input type="radio" name="q2"> Yuan</label>
+          <label><input type="radio" name="q2"> Yen</label>
+          <label><input type="radio" name="q3"> Ringgit</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 88</h3>
+        <p>Which Indian state is known as the ‘Spice Garden’?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">Kerala</label>
+          <label><input type="radio" name="q2"> Gujarat</label>
+          <label><input type="radio" name="q2"> Assam</label>
+          <label><input type="radio" name="q3">Sikkim</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 89</h3>
+        <p>Who is called the Iron Man of India?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2"> Nehru</label>
+          <label><input type="radio" name="q2">Rajendra Prasad</label>
+          <label><input type="radio" name="q2">Subhash Chandra Bose</label>
+          <label><input type="radio" name="q3">Sardar Vallabhbhai Patel</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 90</h3>
+        <p>Which is the longest river in India?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2"> Yamuna</label>
+          <label><input type="radio" name="q2">Ganga</label>
+          <label><input type="radio" name="q2">Brahmaputra</label>
+          <label><input type="radio" name="q3">Godavari</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 91</h3>
+        <p>When was the Indian Constitution adopted?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">15 August 1947</label>
+          <label><input type="radio" name="q2">26 January 1950</label>
+          <label><input type="radio" name="q2">2 October 1949</label>
+          <label><input type="radio" name="q3">26 November 1949</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 92</h3>
+        <p>Which country is hosting the 2024 Olympics?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">China</label>
+          <label><input type="radio" name="q2">France</label>
+          <label><input type="radio" name="q2"> Japan</label>
+          <label><input type="radio" name="q3"> USA</label>
+        </div>
+      </div>
+	   <div class="question">
+        <h3>Question - 93</h3>
+        <p>Which is the odd one out?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2"> Pen</label>
+          <label><input type="radio" name="q2"> Pencil</label>
+          <label><input type="radio" name="q2"> Eraser</label>
+          <label><input type="radio" name="q3">Paper</label>
+        </div>
+      </div>
+	   <div class="question">
+        <h3>Question - 94</h3>
+        <p>If CAT = 3120, then DOG = ?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2"> 4157</label>
+          <label><input type="radio" name="q2">417</label>
+          <label><input type="radio" name="q2">415</label>
+          <label><input type="radio" name="q3">516</label>
+        </div>
+      </div>
+	   <div class="question">
+        <h3>Question - 95</h3>
+        <p>Which shape has 3 sides?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">Rectangle</label>
+          <label><input type="radio" name="q2"> Triangle</label>
+          <label><input type="radio" name="q2"> Square</label>
+          <label><input type="radio" name="q3">Circle</label>
+        </div>
+      </div>
+	   <div class="question">
+        <h3>Question - 96</h3>
+        <p>Complete the series: 1, 4, 9, 16, ?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">20</label>
+          <label><input type="radio" name="q2">24</label>
+          <label><input type="radio" name="q2">25</label>
+          <label><input type="radio" name="q3">36</label>
+        </div>
+      </div>
+	   <div class="question">
+        <h3>Question - 97</h3>
+        <p>Which is heavier?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2"> 1 kg of cotton</label>
+          <label><input type="radio" name="q2">1 kg of iron</label>
+          <label><input type="radio" name="q2"> Same</label>
+          <label><input type="radio" name="q3">Cannot say</label>
+        </div>
+      </div>
+	   <div class="question">
+        <h3>Question - 98</h3>
+        <p>Find the next letter: A, C, E, G, ?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">I</label>
+          <label><input type="radio" name="q2">H</label>
+          <label><input type="radio" name="q2">K</label>
+          <label><input type="radio" name="q3">J</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 99</h3>
+        <p>How many days in a leap year?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">365</label>
+          <label><input type="radio" name="q2">366</label>
+          <label><input type="radio" name="q2">367</label>
+          <label><input type="radio" name="q3">560</label>
+        </div>
+      </div>
+	  <div class="question">
+        <h3>Question - 100</h3>
+        <p>What is the capital of India?</p>
+        <div class="options">
+		 <label><input type="radio" name="q2">Mumbai</label>
+          <label><input type="radio" name="q2"> New Delhi</label>
+          <label><input type="radio" name="q2">Kolkata</label>
+          <label><input type="radio" name="q3">Chennai</label>
+        </div>
+      </div>
+	  
+
+      <div class="buttons">
+        <button class="prev-btn" onclick="showPrevious()">Previous</button>
+        <button class="next-btn" onclick="showNext()">Save & Next</button>
+        <button class="submit-btn" onclick="submitExam()">Submit Exam</button>
+      </div>
+    </div>
+
+    <div class="right-panel">
+	
+		<button class="question-boxes" >1</button>
+        <button class="question-boxes">2</button>
+        <button class="question-boxes">3</button>
+        <button class="question-boxes">4</button>
+        <button class="question-boxes">5</button>
+        <button class="question-boxes">6</button>
+        <button class="question-boxes">7</button>
+        <button class="question-boxes">8</button>
+        <button class="question-boxes">9</button>
+        <button class="question-boxes">10</button>
+        <button class="question-boxes">11</button>
+        <button class="question-boxes">12</button>
+        <button class="question-boxes">13</button>
+        <button class="question-boxes">14</button>
+        <button class="question-boxes">15</button>
+        <button class="question-boxes">16</button>
+        <button class="question-boxes">17</button>
+        <button class="question-boxes">18</button>
+        <button class="question-boxes">19</button>
+        <button class="question-boxes">20</button>
+        <button class="question-boxes">21</button>
+        <button class="question-boxes">22</button>
+        <button class="question-boxes">23</button>
+        <button class="question-boxes">24</button>
+        <button class="question-boxes">25</button>
+        <button class="question-boxes">26</button>
+        <button class="question-boxes">27</button>
+        <button class="question-boxes">28</button>
+        <button class="question-boxes">29</button>
+        <button class="question-boxes">30</button>
+        <button class="question-boxes">31</button>
+        <button class="question-boxes">32</button>
+        <button class="question-boxes">33</button>
+        <button class="question-boxes">34</button>
+        <button class="question-boxes">35</button>
+        <button class="question-boxes">36</button>
+        <button class="question-boxes">37</button>
+        <button class="question-boxes">38</button>
+        <button class="question-boxes">39</button>
+        <button class="question-boxes">40</button>
+        <button class="question-boxes">41</button>
+        <button class="question-boxes">42</button>
+        <button class="question-boxes">43</button>
+        <button class="question-boxes">44</button>
+        <button class="question-boxes">45</button>
+        <button class="question-boxes">46</button>
+        <button class="question-boxes">47</button>
+        <button class="question-boxes">48</button>
+        <button class="question-boxes">49</button>
+        <button class="question-boxes">50</button>
+        <button class="question-boxes">51</button>
+        <button class="question-boxes">52</button>
+        <button class="question-boxes">53</button>
+        <button class="question-boxes">54</button>
+        <button class="question-boxes">55</button>
+        <button class="question-boxes">56</button>
+        <button class="question-boxes">57</button>
+        <button class="question-boxes">58</button>
+        <button class="question-boxes">59</button>
+        <button class="question-boxes">60</button>
+        <button class="question-boxes">61</button>
+        <button class="question-boxes">62</button>
+        <button class="question-boxes">63</button>
+        <button class="question-boxes">64</button>
+        <button class="question-boxes">65</button>
+        <button class="question-boxes">66</button>
+        <button class="question-boxes">67</button>
+        <button class="question-boxes">68</button>
+        <button class="question-boxes">69</button>
+        <button class="question-boxes">70</button>
+        <button class="question-boxes">71</button>
+        <button class="question-boxes">72</button>
+        <button class="question-boxes">73</button>
+        <button class="question-boxes">74</button>
+        <button class="question-boxes">75</button>
+        <button class="question-boxes">76</button>
+        <button class="question-boxes">77</button>
+        <button class="question-boxes">78</button>
+        <button class="question-boxes">79</button>
+        <button class="question-boxes">80</button>
+        <button class="question-boxes">81</button>
+        <button class="question-boxes">82</button>
+        <button class="question-boxes">83</button>
+        <button class="question-boxes">84</button>
+        <button class="question-boxes">85</button>
+        <button class="question-boxes">86</button>
+        <button class="question-boxes">87</button>
+        <button class="question-boxes">88</button>
+        <button class="question-boxes">89</button>
+        <button class="question-boxes">90</button>
+        <button class="question-boxes">91</button>
+        <button class="question-boxes">92</button>
+        <button class="question-boxes">93</button>
+        <button class="question-boxes">94</button>
+        <button class="question-boxes">95</button>
+        <button class="question-boxes">96</button>
+        <button class="question-boxes">97</button>
+        <button class="question-boxes">98</button>
+        <button class="question-boxes">99</button>
+        <button class="question-boxes">100</button>
+    </div>
+  </div>
+
+  <script>
+    // Timer Countdown
+  let totalSeconds = 90 * 60;
+  const timer = document.getElementById("timer");
+
+  function updateTimer() {
+    let minutes = Math.floor(totalSeconds / 60);
+    let seconds = totalSeconds % 60;
+    timer.innerHTML =
+      String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
+    totalSeconds--;
+    if (totalSeconds < 0) {
+      submitExam();
+    }
+  }
+
+  setInterval(updateTimer, 1000);
+
+  let currentQuestionIndex = 0;
+  const questions = document.querySelectorAll('.question');
+
+  function showQuestion(index) {
+    questions.forEach((q, i) => {
+      q.style.display = (i === index) ? 'block' : 'none';
+    });
+  }
+
+  function showNext() {
+    if (currentQuestionIndex < questions.length - 1) {
+      currentQuestionIndex++;
+      showQuestion(currentQuestionIndex);
+    }
+  }
+
+  function showPrevious() {
+    if (currentQuestionIndex > 0) {
+      currentQuestionIndex--;
+      showQuestion(currentQuestionIndex);
+    }
+  }
+
+  // Initial call
+  showQuestion(currentQuestionIndex);
+
+  // ✅ Yeh code ADD karo yahin 👇
+  const questionButtons = document.querySelectorAll(".question-boxes");
+  questionButtons.forEach((btn, index) => {
+    btn.addEventListener("click", () => {
+      currentQuestionIndex = index;
+      showQuestion(currentQuestionIndex);
+    });
+  });
+
+  function submitExam() {
+    alert("Your exam has been submitted!");
+    window.location.href = "submit.html";
+  }
+  function showNext() {
+  // Get current question
+  const currentQ = questions[currentQuestionIndex];
+  const selectedOption = currentQ.querySelector("input[type='radio']:checked");
+
+  // Color the question button
+  const btn = questionButtons[currentQuestionIndex];
+  if (selectedOption) {
+    btn.classList.remove("skipped");
+    btn.classList.add("attempted");
+  } else {
+    btn.classList.remove("attempted");
+    btn.classList.add("skipped");
+  }
+
+  // Move to next question
+  if (currentQuestionIndex < questions.length - 1) {
+    currentQuestionIndex++;
+    showQuestion(currentQuestionIndex);
+  }
+}
+  </script>
+
+</body>
+</html>

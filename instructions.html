@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Instructions - Online Exam</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .instruction-box {
+      background-color: white;
+      max-width: 600px;
+      margin: 60px auto;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px #aaa;
+    }
+
+    .instruction-box h2 {
+      color: #0047ab;
+    }
+
+    ul {
+      text-align: left;
+      line-height: 1.8;
+    }
+
+    .start-btn {
+      margin-top: 20px;
+      padding: 12px 25px;
+      background: green;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .start-btn:hover {
+      background-color: darkgreen;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="instruction-box">
+    <h2>Welcome, <span id="user">Pritesh</span></h2>
+    <h3>📌 Exam Instructions:</h3>
+    <ul>
+      <li>Total Questions: 100</li>
+      <li>Each correct answer awards 1 mark</li>
+      <li>No negative marking for wrong answers</li>
+      <li>Once you click "Start Exam", the timer will begin</li>
+      <li>Do not refresh or close the page during the exam</li>
+    </ul>
+    <button class="start-btn" onclick="startExam()">Start Exam</button>
+  </div>
+
+  <script>
+    // Optional: Static name fix to "Pritesh"
+    // const username = localStorage.getItem("username");
+    // document.getElementById("user").textContent = username ? username : "Pritesh";
+
+    function startExam() {
+      window.location.href = "exam.html";
+    }
+  </script>
+
+</body>
+</html>

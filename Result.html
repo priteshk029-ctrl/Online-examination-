@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exam Result</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(#e0f7fa, #b2ebf2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .result-box {
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    h1 {
+      color: #00796b;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      color: #004d40;
+      margin-bottom: 30px;
+    }
+
+    .score {
+      font-size: 28px;
+      font-weight: bold;
+      color: #388e3c;
+    }
+
+    .back-btn {
+      margin-top: 30px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      background-color: #00796b;
+      color: white;
+      cursor: pointer;
+    }
+
+    .back-btn:hover {
+      background-color: #004d40;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="result-box">
+    <h1>🎉 Exam Completed!</h1>
+    <h2>Your Score:</h2>
+    <div class="score" id="score">Loading...</div>
+    <button class="back-btn" onclick="goBack()">Back to Home</button>
+  </div>
+
+  <script>
+    // Get score from localStorage
+    const score = localStorage.getItem("examScore");
+    document.getElementById("score").innerText = score ? score + " / 5" : "Score not found";
+
+    function goBack() {
+      window.location.href = "Login.html"; // Change to your home page if needed
+    }
+  </script>
+
+</body>
+</html>
